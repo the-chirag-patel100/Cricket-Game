@@ -48,6 +48,10 @@
     >
       Reset
     </button>
+    <h3 id="user-move"></h3>
+    <h3 id="computer-move"></h3>
+    <h3 id="result"></h3>
+    <h3 id="score"></h3>
 
     <script>
       let scoreStr = localStorage.getItem("Score");
@@ -63,8 +67,9 @@
             };
 
         score.displayScore = function () {
-          return `No of matches Won:  ${score.win}, Lost:  ${score.lost}, Tie:  ${score.tie}`;
+          return `Score: Win: ${score.win}, Lost:  ${score.lost}, Tie:  ${score.tie}`;
         };
+        showResult();
       }
 
       function generateComputerChoice() {
@@ -118,13 +123,18 @@
 
       function showResult(userMove, computerMove, result) {
         localStorage.setItem("Score", JSON.stringify(score));
-        alert(`You have chosen ${userMove}.
+        
+       document.querySelector('#user-move').innerText = userMove  ?
+        `You have chosen ${userMove}`: '' ;
+      
+      document.querySelector('#computer-move').innerText = computerMove  ?
+        `Computer choice is ${computerMove}` :'' ;
+      
+      document.querySelector('#result').innerText = result  || '' ;
 
-  Computer choice is ${computerMove}
-      
-      ${result}
-      
-      ${score.displayScore()}`);
+      document.querySelector('#score').innerText = score ? score.displayScore() : ' ';
+
+        
       }
     </script>
   </body>
